@@ -1,0 +1,151 @@
+/* DeShawn Watson — Applied AI & Automation Specialist
+   Single stylesheet, no framework, no webfont request on the critical path.
+   Technical register: restrained palette, generous measure, no decoration. */
+
+:root{
+  --ink:#13171d;
+  --body:#3c444f;
+  --muted:#6b7480;
+  --line:#e3e7ec;
+  --bg:#ffffff;
+  --soft:#f7f8fa;
+  --accent:#1b4ea8;
+  --live:#0d6a4a;
+  --live-bg:#e7f4ee;
+  --plan:#7a5a12;
+  --plan-bg:#fdf4e1;
+  --measure:72ch;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--body);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{width:100%;max-width:980px;margin:0 auto;padding:0 24px}
+
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;z-index:10;border-radius:4px}
+
+/* ── header ───────────────────────────────────────────── */
+header.site{border-bottom:1px solid var(--line);background:rgba(255,255,255,.92);
+  position:sticky;top:0;z-index:5;backdrop-filter:saturate(180%) blur(8px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:60px;flex-wrap:wrap}
+.mark{font-weight:650;color:var(--ink);letter-spacing:-.01em}
+header nav{display:flex;gap:18px;flex-wrap:wrap}
+header nav a{color:var(--muted);text-decoration:none;font-size:14px}
+header nav a:hover,header nav a:focus{color:var(--accent)}
+
+/* ── type ─────────────────────────────────────────────── */
+h1{font-size:clamp(28px,4.4vw,40px);line-height:1.18;color:var(--ink);
+  letter-spacing:-.022em;margin:.5rem 0 1rem;max-width:30ch;font-weight:680}
+h2{font-size:clamp(20px,2.4vw,25px);color:var(--ink);letter-spacing:-.015em;
+  margin:0 0 .35rem;font-weight:650}
+h3{font-size:17px;color:var(--ink);margin:0 0 .4rem;font-weight:620;letter-spacing:-.008em}
+p{margin:0 0 1rem;max-width:var(--measure)}
+a{color:var(--accent)}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:.08em .34em}
+
+section{padding:52px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.sub{color:var(--muted);font-size:15px;max-width:var(--measure);margin:-.1rem 0 1.6rem}
+.note{color:var(--muted);font-size:13.5px;max-width:var(--measure);
+  border-left:2px solid var(--line);padding-left:14px;margin-top:1.4rem}
+
+/* ── intro ────────────────────────────────────────────── */
+.intro{padding-top:56px}
+.role{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0}
+.lede{font-size:17.5px;color:var(--body);max-width:68ch}
+
+.facts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;
+  padding:0;margin:2rem 0 0;overflow:hidden}
+.facts li{background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:3px}
+.facts strong{color:var(--ink);font-size:14px;font-weight:620}
+.facts span{color:var(--muted);font-size:13px;line-height:1.45}
+
+/* ── competency grid ──────────────────────────────────── */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:22px 30px;margin-top:1.4rem}
+.grid article p{font-size:14.5px;color:var(--body);margin:0;max-width:46ch}
+
+/* ── case studies ─────────────────────────────────────── */
+.case{border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin:0 0 18px;background:#fff}
+.case > header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.case > header h3{margin:0}
+.tag{font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;
+  text-transform:uppercase;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.tag.live{background:var(--live-bg);color:var(--live)}
+.tag.planned{background:var(--plan-bg);color:var(--plan)}
+
+.case dl{margin:0;display:grid;grid-template-columns:168px 1fr;gap:0}
+.case dt{grid-column:1;font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+  padding:11px 16px 11px 0;border-top:1px solid var(--line)}
+.case dd{grid-column:2;margin:0;padding:11px 0;border-top:1px solid var(--line);
+  font-size:14.5px;max-width:62ch}
+.case dl > dt:first-of-type,.case dl > dt:first-of-type + dd{border-top:0}
+
+/* ── architecture flow ────────────────────────────────── */
+.flow{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--soft);margin:1.2rem 0 2rem}
+.flow .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.flow .row.sup{margin-top:8px;gap:10px}
+.node{background:#fff;border:1px solid #cfd6de;border-radius:7px;padding:9px 13px;
+  font-size:13.5px;color:var(--ink);font-weight:560;white-space:nowrap}
+.node.alt{background:transparent;border-style:dashed;color:var(--body);font-weight:500}
+.arr{color:var(--muted);font-size:15px}
+.gate{margin:14px auto;max-width:460px;text-align:center;font-size:13px;color:var(--live);
+  background:var(--live-bg);border:1px solid #c9e5d8;border-radius:7px;padding:9px 12px}
+
+.inv{margin:.6rem 0 0;padding-left:0;list-style:none;max-width:var(--measure)}
+.inv li{font-size:14.5px;padding:10px 0 10px 16px;border-top:1px solid var(--line);
+  position:relative}
+.inv li:first-child{border-top:0}
+.inv li::before{content:"";position:absolute;left:0;top:18px;width:5px;height:5px;
+  border-radius:50%;background:var(--accent)}
+.inv strong{color:var(--ink);font-weight:620}
+
+/* ── failure analysis ─────────────────────────────────── */
+.fail{border-left:2px solid var(--line);padding:0 0 0 20px;margin:0 0 26px}
+.fail h3{margin-bottom:.55rem}
+.fail p{font-size:14.5px;margin-bottom:.6rem}
+.fail strong{color:var(--ink);font-weight:620}
+.fail p:last-child{margin-bottom:0}
+
+/* ── resume + contact ─────────────────────────────────── */
+.resume p{font-size:15px}
+.pending{color:var(--muted);font-size:13.5px}
+.contact{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;max-width:520px}
+.contact li{background:#fff;display:flex;gap:16px;padding:12px 16px;font-size:14.5px}
+.contact span{color:var(--muted);min-width:76px;font-size:13px}
+
+footer.site{border-top:1px solid var(--line);border-bottom:0;margin-top:20px;padding:26px 0 44px;
+  position:static;background:none;backdrop-filter:none}
+footer p{color:var(--muted);font-size:13px;margin:0;max-width:var(--measure)}
+
+/* ── mobile ───────────────────────────────────────────── */
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  header nav{gap:14px}
+  header nav a{font-size:13px}
+  section{padding:38px 0}
+  .case{padding:18px}
+  .case dl{grid-template-columns:1fr}
+  .case dt{padding:12px 0 2px;border-top:1px solid var(--line)}
+  .case dd{padding:0 0 12px;border-top:0}
+  .case dl > dt:first-of-type + dd{border-top:0}
+  .flow{padding:16px}
+  .flow .row{justify-content:flex-start}
+  .arr{display:none}
+  .node{width:100%;text-align:center}
+}
