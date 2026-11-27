@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture &amp; AI implementation — DeShawn Watson</title>
+<meta name="description" content="Two-tier LLM evaluation and multi-provider model routing.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="detail">
+<header class="site">
+  <div class="wrap bar">
+    <a class="mark" href="../index.html">DeShawn Watson</a>
+    <nav aria-label="Sections"><a href="../index.html#work">All work</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html#work">Work</a> / Architecture</p>
+  <h1>Architecture &amp; AI implementation</h1>
+  <p class="lede">Deterministic rules decide pass and fail; model judgement stays advisory. A probabilistic grader can never turn a release red.</p>
+  <ul class="skills big"><li>LLM evaluation</li><li>Deterministic gating</li><li>Regression capture</li><li>Provider fallback</li><li>Prompt versioning</li></ul>
+<article class="case">
+    <header>
+      <h3>AI output evaluation &amp; quality control</h3>
+      <span class="tag live">Operating</span>
+    </header>
+    <dl>
+      <dt>Problem</dt>
+      <dd>A user explicitly told the product not to be "corny" and it produced a corny reply
+      anyway. Instruction-following failures like this are invisible until a customer hits
+      them.</dd>
+
+      <dt>Architecture</dt>
+      <dd>Scenario records define an input, a goal and an expected behaviour. A runner calls
+      the live production reply endpoint and evaluates the response. Evaluation is two-tier:
+      deterministic checks (banned phrases, emoji and exclamation density, length bounds,
+      instruction adherence) are authoritative and decide pass/fail; model-generated
+      observations are stored as advisory and cannot turn a run red. Every case records the
+      model identifier and prompt version so a prompt change can be compared rather than
+      guessed at.</dd>
+
+      <dt>Key decisions</dt>
+      <dd><strong>A model is not allowed to grade the gate.</strong> Run status reads only
+      deterministic results; an advisory entry claiming authority is re-stamped on read.<br>
+      <strong>Never fake a pass.</strong> If the endpoint is unreachable, the run records the
+      blocker and shows zero executions. An honest empty panel beats a green check that means
+      nothing.<br>
+      <strong>Recurring failures collapse.</strong> The same failure across runs becomes one
+      issue with an occurrence count and first/last seen, not many rows.</dd>
+
+      <dt>Failure points &amp; recovery</dt>
+      <dd>Evaluation drift as prompts change — mitigated by recording model and prompt version
+      per case. Flaky model output — deterministic checks are not probabilistic. Cost and
+      production load — execution is owner-triggered, never scheduled, because an automated
+      suite hitting a paid endpoint on a timer is an unbounded cost risk.</dd>
+
+      <dt>Measured</dt>
+      <dd>Runs execute against the live endpoint and store the actual response text. A customer
+      complaint has been converted into a permanent regression scenario.</dd>
+
+      <dt>Limitations</dt>
+      <dd>Deterministic checks catch rule violations, not every tonal miss. Model-as-judge for
+      nuanced tone is designed but deliberately not promoted to authoritative.</dd>
+    </dl>
+  </article>
+<article class="case">
+    <header>
+      <h3>Intelligent model routing</h3>
+      <span class="tag planned">Designed — partially implemented</span>
+    </header>
+    <dl>
+      <dt>What exists now</dt>
+      <dd>Multi-provider credential pooling with configured fallback, and per-agent model
+      selection across 12 agent profiles. Model identifiers are verified against the
+      provider's reported catalogue before being configured — a requested model turned out to
+      be a model family plus a separate reasoning-effort setting, not a single identifier, and
+      configuring it blindly would have silently substituted a different model.</dd>
+
+      <dt>What is designed, not built</dt>
+      <dd>Role-based routing that assigns distinct models to distinct jobs — a strong model to
+      generate, an independent model to critique, a cheaper model to produce variations — with
+      per-call cost accounting. The design is written; the router is not implemented, and per-call
+      token accounting has no data source yet.</dd>
+
+      <dt>Why it is listed anyway</dt>
+      <dd>The reasoning is the transferable part: an independent critic must not be the same
+      model that produced the work, cost must be measured rather than estimated, and an
+      unavailable model must be shown as unavailable rather than quietly swapped.</dd>
+    </dl>
+  </article>
+<section><h2>Competencies applied</h2>
+  <h2>Technical competencies</h2>
+  <div class="grid">
+    <article>
+      <h3>Multi-agent systems</h3>
+      <p>Agent registries with explicit read/write scopes and per-agent rules. Hand-off
+      contracts between stages. Append-only activity ledgers so an agent's actions are
+      auditable after the fact.</p>
+    </article>
+    <article>
+      <h3>LLM evaluation &amp; quality control</h3>
+      <p>Two-tier evaluation: deterministic rule checks decide pass/fail, model judgement is
+      stored as advisory only. Regression scenarios captured from real reported failures.
+      Model and prompt version recorded on every case.</p>
+    </article>
+    <article>
+      <h3>Provider &amp; model operations</h3>
+      <p>Multi-provider credential pooling with fallback (Anthropic, OpenAI, OpenRouter,
+      Gemini). Per-agent model selection. Verifying a model identifier resolves before it is
+      configured, rather than assuming availability.</p>
+    </article>
+    <article>
+      <h3>Data integrity</h3>
+      <p>Atomic durable writes (<code>os.replace</code> + fsync, restrictive modes, read-back
+      before success). Optimistic concurrency with conflict responses. Content-hash
+      deduplication. Negative assertions re-asserted on read so a hand-edited record cannot
+      escalate its own permissions.</p>
+    </article>
+    <article>
+      <h3>Analytics correctness</h3>
+      <p>Timezone-correct day bucketing, cohort-vs-event distinction, zero-denominator
+      handling, and separating confirmed results from inferred attribution. Most "wrong
+      dashboard" reports I have handled were correctness bugs of this kind.</p>
+    </article>
+    <article>
+      <h3>Mobile delivery</h3>
+      <p>React Native / Expo. EAS build and over-the-air update channels, including knowing
+      which changes are OTA-eligible and which require a native build. Subscription and
+      entitlement handling via RevenueCat.</p>
+    </article>
+    <article>
+      <h3>Backend &amp; deployment</h3>
+      <p>TypeScript, tRPC, Drizzle, MySQL/TiDB. CI deployment to a managed host via GitHub
+      Actions with process supervision. Python standard-library services where a dependency
+      would not pay for itself.</p>
+    </article>
+    <article>
+      <h3>Debugging methodology</h3>
+      <p>Reproduce the way the system computes it before naming a cause. Hand-written queries
+      that contradict the application usually mean the query is wrong. Verify a fix against
+      the real surface, not a cached one.</p>
+    </article>
+  </div>
+</section>
+  <p class="back"><a href="../index.html#work">← All work</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Figures are measured from systems I operate and stated with their limits.</p>
+</div></footer>
+</body>
+</html>

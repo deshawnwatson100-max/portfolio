@@ -5,443 +5,176 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DeShawn Watson — Applied AI &amp; Automation Specialist</title>
 <meta name="description" content="Applied AI and automation specialist. I design, build and operate multi-agent systems, model evaluation pipelines and production mobile software.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<a class="skip" href="#intro">Skip to content</a>
+<a class="skip" href="#work">Skip to work</a>
 
 <header class="site">
   <div class="wrap bar">
     <span class="mark">DeShawn Watson</span>
     <nav aria-label="Sections">
-      <a href="#competencies">Competencies</a>
-      <a href="#projects">Projects</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#failure">Failure analysis</a>
-      <a href="#resume">Resume</a>
-      <a href="#contact">Contact</a>
+      <a href="#work">Work</a><a href="#klarity">Klarity</a>
+      <a href="#architecture">Architecture</a><a href="#resume">Resume</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-
-<!-- 1 ─────────────────────────────── INTRODUCTION -->
-<section id="intro" class="intro">
+<main>
+<section class="hero wrap">
   <p class="role">Applied AI &amp; Automation Specialist</p>
-  <h1>I build and operate production AI systems, then keep them honest.</h1>
-  <p class="lede">
-    I design multi-agent automation, model evaluation pipelines and the operational tooling
-    around them. My work is a commercial iOS product and the system that runs it — built
-    independently, shipped to the App Store, and operated day to day. The emphasis below is on
-    architecture, failure modes and recovery, because that is what production work actually
-    consists of.
-  </p>
-  <ul class="facts">
-    <li><strong>Shipping product</strong><span>iOS app, public App Store listing, v1.1.8</span></li>
-    <li><strong>Operated system</strong><span>12 registered agents across 10 workspaces</span></li>
-    <li><strong>Verification</strong><span>1,155 automated tests in the ops layer</span></li>
-    <li><strong>Release pipeline</strong><span>OTA updates and native builds via EAS</span></li>
+  <h1>I build and operate production AI systems.</h1>
+  <p class="one-line">I design multi-agent automation, model evaluation pipelines and the
+  operational tooling around them — and I run them in production.</p>
+
+  <ul class="metrics">
+    <li><span class="n">1,155</span><span class="l">automated tests</span><span class="src">in the operations layer I built</span></li>
+    <li><span class="n">12</span><span class="l">agents in production</span><span class="src">across 10 operator workspaces</span></li>
+    <li><span class="n">v1.1.8</span><span class="l">shipping iOS app</span><span class="src">public listing, updated Nov 2026</span></li>
   </ul>
-  <p class="note">
-    Every figure on this site is measured from a system I operate and is stated with its limits.
-    Where something is designed but not yet built, it says so.
-  </p>
+  <p class="verify">Each figure is measured from a system I operate. The app is
+  <a href="https://apps.apple.com/us/app/klarity-texting-assistant/id6758565492">publicly verifiable</a>.</p>
 </section>
 
-<!-- 2 ─────────────────────────────── COMPETENCIES -->
-<section id="competencies">
-  <h2>Technical competencies</h2>
-  <div class="grid">
-    <article>
-      <h3>Multi-agent systems</h3>
-      <p>Agent registries with explicit read/write scopes and per-agent rules. Hand-off
-      contracts between stages. Append-only activity ledgers so an agent's actions are
-      auditable after the fact.</p>
-    </article>
-    <article>
-      <h3>LLM evaluation &amp; quality control</h3>
-      <p>Two-tier evaluation: deterministic rule checks decide pass/fail, model judgement is
-      stored as advisory only. Regression scenarios captured from real reported failures.
-      Model and prompt version recorded on every case.</p>
-    </article>
-    <article>
-      <h3>Provider &amp; model operations</h3>
-      <p>Multi-provider credential pooling with fallback (Anthropic, OpenAI, OpenRouter,
-      Gemini). Per-agent model selection. Verifying a model identifier resolves before it is
-      configured, rather than assuming availability.</p>
-    </article>
-    <article>
-      <h3>Data integrity</h3>
-      <p>Atomic durable writes (<code>os.replace</code> + fsync, restrictive modes, read-back
-      before success). Optimistic concurrency with conflict responses. Content-hash
-      deduplication. Negative assertions re-asserted on read so a hand-edited record cannot
-      escalate its own permissions.</p>
-    </article>
-    <article>
-      <h3>Analytics correctness</h3>
-      <p>Timezone-correct day bucketing, cohort-vs-event distinction, zero-denominator
-      handling, and separating confirmed results from inferred attribution. Most "wrong
-      dashboard" reports I have handled were correctness bugs of this kind.</p>
-    </article>
-    <article>
-      <h3>Mobile delivery</h3>
-      <p>React Native / Expo. EAS build and over-the-air update channels, including knowing
-      which changes are OTA-eligible and which require a native build. Subscription and
-      entitlement handling via RevenueCat.</p>
-    </article>
-    <article>
-      <h3>Backend &amp; deployment</h3>
-      <p>TypeScript, tRPC, Drizzle, MySQL/TiDB. CI deployment to a managed host via GitHub
-      Actions with process supervision. Python standard-library services where a dependency
-      would not pay for itself.</p>
-    </article>
-    <article>
-      <h3>Debugging methodology</h3>
-      <p>Reproduce the way the system computes it before naming a cause. Hand-written queries
-      that contradict the application usually mean the query is wrong. Verify a fix against
-      the real surface, not a cached one.</p>
-    </article>
+<section id="work" class="wrap">
+  <h2>Demonstrations</h2>
+  <article class="demo">
+    <div class="media">
+      <div class="placeholder" role="img" aria-label="Video demonstration not yet recorded">
+        <span class="ph-label">Video demonstration</span>
+        <span class="ph-note">Not yet recorded</span>
+      </div>
+    </div>
+    <div class="meta">
+      <h3>Multi-agent automation</h3>
+      <p>A content and acquisition pipeline where each stage runs as its own agent with explicit scopes, communicating through hand-off records rather than shared state. Nothing publishes without human approval, and that gate is enforced in the data, not the interface.</p>
+      <ul class="skills"><li>Agent orchestration</li><li>Append-only ledgers</li><li>Authorization gating</li><li>Python</li></ul>
+      <a class="go" href="projects/multi-agent-automation.html">Technical case study</a>
+    </div>
+  </article>
+  <article class="demo">
+    <div class="media">
+      <div class="placeholder" role="img" aria-label="Video demonstration not yet recorded">
+        <span class="ph-label">Video demonstration</span>
+        <span class="ph-note">Not yet recorded</span>
+      </div>
+    </div>
+    <div class="meta">
+      <h3>Failure diagnosis &amp; recovery</h3>
+      <p>Four real production defects and the diagnosis that found each one — including a dashboard that rendered invisible rather than empty, and a credential that passed a secret scan. Two of the four began with a wrong hypothesis of mine.</p>
+      <ul class="skills"><li>Root-cause analysis</li><li>Production debugging</li><li>Schema auditing</li><li>Secret scanning</li></ul>
+      <a class="go" href="projects/failure-diagnosis-recovery.html">Technical case study</a>
+    </div>
+  </article>
+  <article class="demo">
+    <div class="media">
+      <div class="placeholder" role="img" aria-label="Video demonstration not yet recorded">
+        <span class="ph-label">Video demonstration</span>
+        <span class="ph-note">Not yet recorded</span>
+      </div>
+    </div>
+    <div class="meta">
+      <h3>Architecture &amp; AI implementation</h3>
+      <p>Two-tier model evaluation where deterministic rules decide pass and fail while model judgement stays advisory — so a probabilistic grader can never turn a release red. Plus multi-provider routing with verified model identifiers.</p>
+      <ul class="skills"><li>LLM evaluation</li><li>Deterministic gating</li><li>Provider fallback</li><li>Regression capture</li></ul>
+      <a class="go" href="projects/architecture-ai-implementation.html">Technical case study</a>
+    </div>
+  </article>
+  <article class="demo">
+    <div class="media">
+      <div class="placeholder" role="img" aria-label="Video demonstration not yet recorded">
+        <span class="ph-label">Video demonstration</span>
+        <span class="ph-note">Not yet recorded</span>
+      </div>
+    </div>
+    <div class="meta">
+      <h3>Commercial deployment</h3>
+      <p>A published iOS app with a keyboard extension, shipped and maintained through native builds and over-the-air update channels — including judging which changes are OTA-eligible and which require a native build.</p>
+      <ul class="skills"><li>React Native / Expo</li><li>EAS build &amp; OTA</li><li>Release engineering</li><li>Subscriptions</li></ul>
+      <a class="go" href="projects/commercial-deployment.html">Technical case study</a>
+    </div>
+  </article>
+</section>
+
+<section id="klarity" class="feature">
+  <div class="wrap">
+    <h2>Klarity</h2>
+    <p class="sub">The commercial product, and the system that operates it. Built and run independently.</p>
+    <div class="shots">
+      <figure>
+        <div class="placeholder wide" role="img" aria-label="Screenshot pending privacy review">
+          <span class="ph-label">Operations workspace</span>
+          <span class="ph-note">Screenshot pending privacy review</span>
+        </div>
+        <figcaption>Ten workspaces, one operator surface.</figcaption>
+      </figure>
+      <figure>
+        <div class="placeholder wide" role="img" aria-label="Screenshot pending privacy review">
+          <span class="ph-label">Evaluation run</span>
+          <span class="ph-note">Screenshot pending privacy review</span>
+        </div>
+        <figcaption>Deterministic checks against the live reply endpoint.</figcaption>
+      </figure>
+    </div>
+    <ul class="kfacts">
+      <li><strong>iOS app + keyboard extension</strong> — React Native / Expo, live on the App Store</li>
+      <li><strong>Operations layer</strong> — 12 agents, 10 workspaces, 1,155 automated tests</li>
+      <li><strong>Analytics</strong> — hosted dashboard with timezone-correct bucketing and labelled inference</li>
+    </ul>
+    <a class="go" href="https://apps.apple.com/us/app/klarity-texting-assistant/id6758565492">View on the App Store</a>
   </div>
 </section>
 
-<!-- 3 ─────────────────────────────── PROJECTS -->
-<section id="projects">
-  <h2>Featured technical projects</h2>
-  <p class="sub">Case studies in progress. Each states architecture, decisions, failure points
-  and known limitations. Status is labelled honestly.</p>
-
-  <article class="case">
-    <header>
-      <h3>Multi-agent business automation system</h3>
-      <span class="tag live">Operating</span>
-    </header>
-    <dl>
-      <dt>Problem</dt>
-      <dd>A content and acquisition pipeline with several specialised stages needed to run
-      without a human carrying state between them — while never publishing anything without
-      explicit human approval.</dd>
-
-      <dt>Architecture</dt>
-      <dd>A single-source agent registry defines every agent, its read and write scopes, and
-      its rules. Each pipeline stage owns a workspace and an append-only JSON ledger under its
-      own directory. Stages communicate by hand-off records, not shared mutable state. A
-      stdlib-only Python server renders the operator UI; there is no database, because
-      append-only ledgers with atomic writes were sufficient and removed a dependency.</dd>
-
-      <dt>Technologies</dt>
-      <dd>Python (standard library only), vanilla JavaScript, YAML registry, JSON ledgers,
-      Chrome DevTools Protocol for UI verification.</dd>
-
-      <dt>Key decisions</dt>
-      <dd><strong>No database.</strong> Ledgers are append-only and atomic; the operational
-      cost of a database was not justified.<br>
-      <strong>Publication is gated by data, not by UI.</strong> Every record carries
-      <code>publish_authorized</code>, <code>owner_accepted</code> and
-      <code>posty_authorized</code> as literal false, re-asserted on read. A test poisons a
-      record on disk with <code>true</code> and proves the read path forces it back.<br>
-      <strong>Inference is never presented as fact.</strong> Attribution records carry a
-      quality field (<code>attributed</code> / <code>inferred</code> /
-      <code>not_available</code>) and the UI shows it.</dd>
-
-      <dt>Failure points &amp; recovery</dt>
-      <dd>Concurrent writers to the same record — handled with an optimistic concurrency token
-      returning a conflict rather than overwriting. Partial writes — handled with
-      <code>os.replace</code> + fsync and a read-back before reporting success. Agents sharing
-      one large UI file — serialised edits plus a syntax check after every change, restoring
-      from backup rather than patching forward.</dd>
-
-      <dt>Measured</dt>
-      <dd>12 registered agents, 10 operator workspaces, 1,155 passing automated tests in the
-      ops layer.</dd>
-
-      <dt>Limitations</dt>
-      <dd>Single-operator tool on localhost; no multi-user authorization model. Some metrics
-      depend on an external analytics service and render as unavailable without its
-      credential rather than estimating.</dd>
-
-      <dt>My contribution</dt>
-      <dd>Sole designer and operator. I used AI-assisted development throughout, including
-      delegating scoped implementation tasks to sub-agents with explicit verification
-      requirements — then independently verified each result (test counts, served-bytes-vs-disk
-      checks, live write-path exercises) rather than accepting the report.</dd>
-    </dl>
-  </article>
-
-  <article class="case">
-    <header>
-      <h3>AI output evaluation &amp; quality control</h3>
-      <span class="tag live">Operating</span>
-    </header>
-    <dl>
-      <dt>Problem</dt>
-      <dd>A user explicitly told the product not to be "corny" and it produced a corny reply
-      anyway. Instruction-following failures like this are invisible until a customer hits
-      them.</dd>
-
-      <dt>Architecture</dt>
-      <dd>Scenario records define an input, a goal and an expected behaviour. A runner calls
-      the live production reply endpoint and evaluates the response. Evaluation is two-tier:
-      deterministic checks (banned phrases, emoji and exclamation density, length bounds,
-      instruction adherence) are authoritative and decide pass/fail; model-generated
-      observations are stored as advisory and cannot turn a run red. Every case records the
-      model identifier and prompt version so a prompt change can be compared rather than
-      guessed at.</dd>
-
-      <dt>Key decisions</dt>
-      <dd><strong>A model is not allowed to grade the gate.</strong> Run status reads only
-      deterministic results; an advisory entry claiming authority is re-stamped on read.<br>
-      <strong>Never fake a pass.</strong> If the endpoint is unreachable, the run records the
-      blocker and shows zero executions. An honest empty panel beats a green check that means
-      nothing.<br>
-      <strong>Recurring failures collapse.</strong> The same failure across runs becomes one
-      issue with an occurrence count and first/last seen, not many rows.</dd>
-
-      <dt>Failure points &amp; recovery</dt>
-      <dd>Evaluation drift as prompts change — mitigated by recording model and prompt version
-      per case. Flaky model output — deterministic checks are not probabilistic. Cost and
-      production load — execution is owner-triggered, never scheduled, because an automated
-      suite hitting a paid endpoint on a timer is an unbounded cost risk.</dd>
-
-      <dt>Measured</dt>
-      <dd>Runs execute against the live endpoint and store the actual response text. A customer
-      complaint has been converted into a permanent regression scenario.</dd>
-
-      <dt>Limitations</dt>
-      <dd>Deterministic checks catch rule violations, not every tonal miss. Model-as-judge for
-      nuanced tone is designed but deliberately not promoted to authoritative.</dd>
-    </dl>
-  </article>
-
-  <article class="case">
-    <header>
-      <h3>Commercial iOS application</h3>
-      <span class="tag live">Live on the App Store</span>
-    </header>
-    <dl>
-      <dt>Summary</dt>
-      <dd>A React Native / Expo iOS application with a keyboard extension, published and
-      actively updated. I handle the release pipeline: native builds and over-the-air update
-      channels, including judging which changes can ship OTA and which require a native build
-      (native modules, entitlements and the keyboard extension cannot).</dd>
-
-      <dt>Technologies</dt>
-      <dd>React Native, Expo, EAS Build and EAS Update, TypeScript, RevenueCat for
-      subscriptions, Firebase analytics events.</dd>
-
-      <dt>Operational detail</dt>
-      <dd>Separate preview and production update channels with runtime-version matching, so an
-      update only reaches builds that can run it. Entitlement logic fails open — if the usage
-      counter cannot be reached, the feature is allowed rather than blocking a paying user.</dd>
-
-      <dt>Verifiable</dt>
-      <dd>Public listing: <em>Klarity Texting Assistant</em> — version 1.1.8, first released
-      March 2026, most recently updated November 2026.
-      <a href="https://apps.apple.com/us/app/klarity-texting-assistant/id6758565492">App Store</a></dd>
-
-      <dt>Limitations</dt>
-      <dd>Small user base; I report engagement and revenue figures internally with their real
-      limits rather than as growth claims.</dd>
-    </dl>
-  </article>
-
-  <article class="case">
-    <header>
-      <h3>AI failure detection &amp; system recovery</h3>
-      <span class="tag live">Operating</span>
-    </header>
-    <dl>
-      <dt>Summary</dt>
-      <dd>Backend verification that simulates events, defines expected outcomes and compares
-      them against actual outcomes across data storage, attribution, analytics arithmetic and
-      agent workflows. Simulated traffic is isolated from real customer analytics by two
-      independent markers — a dev flag and a reserved synthetic identity prefix — because a
-      single unflagged test event silently becomes real customer data.</dd>
-
-      <dt>Representative checks</dt>
-      <dd>A rate with a zero denominator must be null, never 0%. A computed conversion rate
-      above 1.0 is surfaced as a defect rather than clamped. Day bucketing must use the
-      business timezone, not a sliced UTC string.</dd>
-
-      <dt>Status note</dt>
-      <dd>Checks that depend on the external analytics service render as unavailable with a
-      stated reason until its credential is supplied. They are not reported as passing.</dd>
-    </dl>
-  </article>
-
-  <article class="case">
-    <header>
-      <h3>Intelligent model routing</h3>
-      <span class="tag planned">Designed — partially implemented</span>
-    </header>
-    <dl>
-      <dt>What exists now</dt>
-      <dd>Multi-provider credential pooling with configured fallback, and per-agent model
-      selection across 12 agent profiles. Model identifiers are verified against the
-      provider's reported catalogue before being configured — a requested model turned out to
-      be a model family plus a separate reasoning-effort setting, not a single identifier, and
-      configuring it blindly would have silently substituted a different model.</dd>
-
-      <dt>What is designed, not built</dt>
-      <dd>Role-based routing that assigns distinct models to distinct jobs — a strong model to
-      generate, an independent model to critique, a cheaper model to produce variations — with
-      per-call cost accounting. The design is written; the router is not implemented, and per-call
-      token accounting has no data source yet.</dd>
-
-      <dt>Why it is listed anyway</dt>
-      <dd>The reasoning is the transferable part: an independent critic must not be the same
-      model that produced the work, cost must be measured rather than estimated, and an
-      unavailable model must be shown as unavailable rather than quietly swapped.</dd>
-    </dl>
-  </article>
-</section>
-
-<!-- 4 ─────────────────────────────── ARCHITECTURE -->
-<section id="architecture">
-  <h2>Architecture &amp; workflow</h2>
-  <p class="sub">Stage-to-stage flow of the operated system. Each stage is a workspace with its
-  own agent, ledger and hand-off contract.</p>
-
-  <div class="flow" role="img" aria-label="Pipeline: Sourcing to Copy to Content Factory to Posting to Acquisition, with Distribution, Testing, Coding and Business as supporting workspaces, and a human approval gate before any publication.">
+<section id="architecture" class="wrap">
+  <h2>Architecture</h2>
+  <p class="sub">Stage-to-stage flow. Each stage is a workspace with its own agent, ledger and hand-off contract.</p>
+  <div class="flow" role="img" aria-label="Pipeline: Sourcing, Copy, Factory, Posting, Acquisition. A human approval gate sits before publication. Distribution, Testing, Coding and Business are supporting workspaces.">
     <div class="row">
       <span class="node">Sourcing</span><span class="arr">→</span>
       <span class="node">Copy</span><span class="arr">→</span>
-      <span class="node">Content Factory</span><span class="arr">→</span>
+      <span class="node">Factory</span><span class="arr">→</span>
       <span class="node">Posting</span><span class="arr">→</span>
       <span class="node">Acquisition</span>
     </div>
-    <div class="gate">Human approval gate — nothing publishes automatically</div>
+    <div class="gate">Human approval — nothing publishes automatically</div>
     <div class="row sup">
-      <span class="node alt">Distribution</span>
-      <span class="node alt">Testing</span>
-      <span class="node alt">Coding</span>
-      <span class="node alt">Business</span>
+      <span class="node alt">Distribution</span><span class="node alt">Testing</span>
+      <span class="node alt">Coding</span><span class="node alt">Business</span>
     </div>
   </div>
-
-  <h3>Invariants the system enforces in code</h3>
+  <h3>Invariants enforced in code</h3>
   <ul class="inv">
-    <li><strong>Nothing publishes without a human.</strong> Authorization flags are literal
-    false on every record and re-asserted on read; a test proves a hand-edited record cannot
-    escalate itself.</li>
-    <li><strong>Inference is labelled.</strong> Attribution and evaluation records carry a
-    basis field; the UI shows whether a figure is confirmed, inferred, or unavailable.</li>
-    <li><strong>Estimates never enter actual totals.</strong> Financial figures accumulate
-    actual and estimate separately.</li>
-    <li><strong>Internal traffic is excluded from customer metrics but included in costs.</strong>
-    One ledger, two opposite filters — not two stores that drift apart.</li>
-    <li><strong>No fabricated numbers.</strong> Unavailable renders as unavailable with a
-    reason, never as zero.</li>
+    <li><strong>Nothing publishes without a human.</strong> Authorization flags are literal false on every record and re-asserted on read; a test proves a hand-edited record cannot escalate itself.</li>
+    <li><strong>Inference is labelled.</strong> Records carry a basis field — confirmed, inferred, or unavailable — and the interface shows which.</li>
+    <li><strong>Estimates never enter actual totals.</strong> Financial figures accumulate separately by basis.</li>
+    <li><strong>Internal traffic is excluded from customer metrics but included in costs.</strong> One ledger, two opposite filters.</li>
+    <li><strong>Unavailable renders as unavailable</strong> — with a reason, never as zero.</li>
   </ul>
-  <p class="note">Screenshots and recorded walkthroughs of each workspace are being added.</p>
 </section>
 
-<!-- 5 ─────────────────────────────── FAILURE ANALYSIS -->
-<section id="failure">
-  <h2>Failure analysis &amp; system recovery</h2>
-  <p class="sub">Real defects from the system I operate, with the diagnosis that found them.
-  Included because diagnosis is the skill, and because two of these began with a wrong
-  hypothesis of mine.</p>
-
-  <article class="fail">
-    <h3>A dashboard that rendered invisible, not empty</h3>
-    <p><strong>Report:</strong> "the dashboard is incorrect" — the page appeared blank except
-    for one banner and a single number.</p>
-    <p><strong>Two wrong hypotheses first:</strong> I blamed a stale hardcoded label, then
-    four missing database tables. The missing tables were real and worth fixing, but neither
-    was the cause.</p>
-    <p><strong>Actual cause:</strong> the application's stylesheet defines a light theme, and
-    this one page had been written for a dark theme — 98 white-text classes, with no background
-    of its own. White text on a near-white background. The only visible elements were the two
-    with enough contrast to survive.</p>
-    <p><strong>Resolution:</strong> converted 224 dark-tuned classes to the theme tokens every
-    other page already used, darkening accent colours to meet contrast on white. Verified the
-    type-check baseline was unchanged and that the deployed bundle hash changed.</p>
-    <p><strong>Transferable lesson:</strong> confirm a surface can be <em>seen</em> before
-    diagnosing its data. "Blank" and "empty" are different failures.</p>
-  </article>
-
-  <article class="fail">
-    <h3>A schema that was mostly not a database</h3>
-    <p><strong>Symptom:</strong> sign-in errored on every attempt; two dashboard queries threw
-    instead of returning empty.</p>
-    <p><strong>Cause:</strong> 37 tables were declared in the ORM schema and only 15 existed in
-    the database. A declared table compiles and deploys fine, then fails at runtime on first
-    query. The missing user table meant the sign-in upsert raised a no-such-table error every
-    time.</p>
-    <p><strong>Resolution:</strong> created only the tables the failing surface required, with
-    idempotent DDL, explicit primary keys, and the unique key the upsert depended on — without
-    which it would have inserted a duplicate row per login. Verified by running the exact
-    queries the application runs, including re-running the upsert to prove idempotency.</p>
-    <p><strong>Transferable lesson:</strong> a schema file and a live database are independent
-    sources of truth. Audit the whole gap before debugging one procedure.</p>
-  </article>
-
-  <article class="fail">
-    <h3>A metric that counted one of two surfaces</h3>
-    <p><strong>Report:</strong> reply counts read zero on a day with real activity.</p>
-    <p><strong>Cause:</strong> the product has two surfaces — an app and a keyboard extension —
-    and the headline metric was keyed only to app events, so a keyboard-only day read as a dead
-    product. A second report of the same symptom turned out to be a different bug: the card
-    title described all-time while the range filter was set to today.</p>
-    <p><strong>Resolution:</strong> headline totals now span both surfaces with the split
-    visible, while detailed breakdowns stay app-only — keyboard events lack those parameters,
-    so folding them in would have invented data. A derived "0% of replies copied" statistic
-    computed from a zero denominator was removed rather than displayed.</p>
-    <p><strong>Transferable lesson:</strong> a card must name the window it is showing, and a
-    statistic with no denominator is not a zero.</p>
-  </article>
-
-  <article class="fail">
-    <h3>A credential that passed a secret scan</h3>
-    <p><strong>Cause:</strong> an application key was pasted into a documentation file by an
-    automated build step. My pre-commit scan matched known prefixes — none of which a bare
-    27-character key has — so it reached a private repository.</p>
-    <p><strong>Resolution:</strong> redacted it, then changed the scanner to resolve the real
-    key from source at scan time and search for its literal value. I then planted the real
-    value in a throwaway tracked file and confirmed the scanner aborts — an unverified guard is
-    equivalent to no guard. I also reported honestly that redaction does not remove the value
-    from git history, and that a key hardcoded in a shipped client is extractable from the app
-    bundle regardless.</p>
-    <p><strong>Transferable lesson:</strong> pattern-based secret scanning has a blind spot for
-    unprefixed keys. Test the guard with a real positive.</p>
-  </article>
-</section>
-
-<!-- 6 ─────────────────────────────── RESUME -->
-<section id="resume">
-  <h2>Resume</h2>
-  <div class="resume">
-    <p><strong>Applied AI &amp; Automation Specialist</strong> — Houston, Texas (open to remote)</p>
-    <p>Independent commercial software development. I design, build and operate a multi-agent
-    automation system and a published iOS application, covering agent architecture, LLM
-    evaluation, release engineering, analytics correctness and production debugging.</p>
-    <p class="pending">A downloadable PDF is being prepared. Employment history and education
-    are intentionally not listed here until they can be stated accurately.</p>
+<section id="resume" class="wrap">
+  <h2>Resume &amp; contact</h2>
+  <div class="two">
+    <div>
+      <p><strong>Applied AI &amp; Automation Specialist</strong><br>Houston, Texas · open to remote</p>
+      <p>Independent commercial software development: agent architecture, LLM evaluation, release
+      engineering, analytics correctness and production debugging.</p>
+      <p class="pending">Downloadable PDF pending.</p>
+    </div>
+    <div id="contact">
+      <ul class="contact">
+        <li><span>GitHub</span><a href="https://github.com/deshawnwatson100-max">deshawnwatson100-max</a></li>
+        <li><span>Product</span><a href="https://apps.apple.com/us/app/klarity-texting-assistant/id6758565492">Klarity Texting Assistant</a></li>
+        <li><span>Email</span><em>pending</em></li>
+      </ul>
+    </div>
   </div>
 </section>
-
-<!-- 7 ─────────────────────────────── CONTACT -->
-<section id="contact">
-  <h2>Contact</h2>
-  <p>Available for applied AI, automation and internal-tooling roles. Remote preferred.</p>
-  <ul class="contact">
-    <li><span>GitHub</span><a href="https://github.com/deshawnwatson100-max">deshawnwatson100-max</a></li>
-    <li><span>Product</span><a href="https://apps.apple.com/us/app/klarity-texting-assistant/id6758565492">Klarity Texting Assistant</a></li>
-    <li><span>Email</span><a href="#" data-email>Add before publishing</a></li>
-  </ul>
-</section>
-
 </main>
 
-<footer class="site">
-  <div class="wrap">
-    <p>Built and operated by DeShawn Watson. Figures are measured from systems I run and stated
-    with their limits; nothing on this site is estimated or illustrative.</p>
-  </div>
-</footer>
-
+<footer class="site"><div class="wrap">
+  <p>Figures are measured from systems I operate and stated with their limits. Placeholders mark
+  evidence not yet recorded; nothing here is simulated.</p>
+</div></footer>
 </body>
 </html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failure diagnosis &amp; recovery — DeShawn Watson</title>
+<meta name="description" content="Four real production defects and the diagnosis that found each one.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="detail">
+<header class="site">
+  <div class="wrap bar">
+    <a class="mark" href="../index.html">DeShawn Watson</a>
+    <nav aria-label="Sections"><a href="../index.html#work">All work</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html#work">Work</a> / Failure diagnosis</p>
+  <h1>Failure diagnosis &amp; recovery</h1>
+  <p class="lede">Four real defects from systems I operate, with the reasoning that found them. Two began with a wrong hypothesis of mine, which is why they are worth reading.</p>
+  <ul class="skills big"><li>Root-cause analysis</li><li>Production debugging</li><li>Schema auditing</li><li>Secret scanning</li><li>Analytics correctness</li></ul>
+<article class="fail">
+    <h3>A dashboard that rendered invisible, not empty</h3>
+    <p><strong>Report:</strong> "the dashboard is incorrect" — the page appeared blank except
+    for one banner and a single number.</p>
+    <p><strong>Two wrong hypotheses first:</strong> I blamed a stale hardcoded label, then
+    four missing database tables. The missing tables were real and worth fixing, but neither
+    was the cause.</p>
+    <p><strong>Actual cause:</strong> the application's stylesheet defines a light theme, and
+    this one page had been written for a dark theme — 98 white-text classes, with no background
+    of its own. White text on a near-white background. The only visible elements were the two
+    with enough contrast to survive.</p>
+    <p><strong>Resolution:</strong> converted 224 dark-tuned classes to the theme tokens every
+    other page already used, darkening accent colours to meet contrast on white. Verified the
+    type-check baseline was unchanged and that the deployed bundle hash changed.</p>
+    <p><strong>Transferable lesson:</strong> confirm a surface can be <em>seen</em> before
+    diagnosing its data. "Blank" and "empty" are different failures.</p>
+  </article>
+<article class="fail">
+    <h3>A schema that was mostly not a database</h3>
+    <p><strong>Symptom:</strong> sign-in errored on every attempt; two dashboard queries threw
+    instead of returning empty.</p>
+    <p><strong>Cause:</strong> 37 tables were declared in the ORM schema and only 15 existed in
+    the database. A declared table compiles and deploys fine, then fails at runtime on first
+    query. The missing user table meant the sign-in upsert raised a no-such-table error every
+    time.</p>
+    <p><strong>Resolution:</strong> created only the tables the failing surface required, with
+    idempotent DDL, explicit primary keys, and the unique key the upsert depended on — without
+    which it would have inserted a duplicate row per login. Verified by running the exact
+    queries the application runs, including re-running the upsert to prove idempotency.</p>
+    <p><strong>Transferable lesson:</strong> a schema file and a live database are independent
+    sources of truth. Audit the whole gap before debugging one procedure.</p>
+  </article>
+<article class="fail">
+    <h3>A metric that counted one of two surfaces</h3>
+    <p><strong>Report:</strong> reply counts read zero on a day with real activity.</p>
+    <p><strong>Cause:</strong> the product has two surfaces — an app and a keyboard extension —
+    and the headline metric was keyed only to app events, so a keyboard-only day read as a dead
+    product. A second report of the same symptom turned out to be a different bug: the card
+    title described all-time while the range filter was set to today.</p>
+    <p><strong>Resolution:</strong> headline totals now span both surfaces with the split
+    visible, while detailed breakdowns stay app-only — keyboard events lack those parameters,
+    so folding them in would have invented data. A derived "0% of replies copied" statistic
+    computed from a zero denominator was removed rather than displayed.</p>
+    <p><strong>Transferable lesson:</strong> a card must name the window it is showing, and a
+    statistic with no denominator is not a zero.</p>
+  </article>
+<article class="fail">
+    <h3>A credential that passed a secret scan</h3>
+    <p><strong>Cause:</strong> an application key was pasted into a documentation file by an
+    automated build step. My pre-commit scan matched known prefixes — none of which a bare
+    27-character key has — so it reached a private repository.</p>
+    <p><strong>Resolution:</strong> redacted it, then changed the scanner to resolve the real
+    key from source at scan time and search for its literal value. I then planted the real
+    value in a throwaway tracked file and confirmed the scanner aborts — an unverified guard is
+    equivalent to no guard. I also reported honestly that redaction does not remove the value
+    from git history, and that a key hardcoded in a shipped client is extractable from the app
+    bundle regardless.</p>
+    <p><strong>Transferable lesson:</strong> pattern-based secret scanning has a blind spot for
+    unprefixed keys. Test the guard with a real positive.</p>
+  </article>
+<article class="case">
+    <header>
+      <h3>AI failure detection &amp; system recovery</h3>
+      <span class="tag live">Operating</span>
+    </header>
+    <dl>
+      <dt>Summary</dt>
+      <dd>Backend verification that simulates events, defines expected outcomes and compares
+      them against actual outcomes across data storage, attribution, analytics arithmetic and
+      agent workflows. Simulated traffic is isolated from real customer analytics by two
+      independent markers — a dev flag and a reserved synthetic identity prefix — because a
+      single unflagged test event silently becomes real customer data.</dd>
+
+      <dt>Representative checks</dt>
+      <dd>A rate with a zero denominator must be null, never 0%. A computed conversion rate
+      above 1.0 is surfaced as a defect rather than clamped. Day bucketing must use the
+      business timezone, not a sliced UTC string.</dd>
+
+      <dt>Status note</dt>
+      <dd>Checks that depend on the external analytics service render as unavailable with a
+      stated reason until its credential is supplied. They are not reported as passing.</dd>
+    </dl>
+  </article>
+  <p class="back"><a href="../index.html#work">← All work</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Figures are measured from systems I operate and stated with their limits.</p>
+</div></footer>
+</body>
+</html>

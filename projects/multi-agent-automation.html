@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-agent automation — DeShawn Watson</title>
+<meta name="description" content="A multi-agent content and acquisition pipeline with human-gated publication.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="detail">
+<header class="site">
+  <div class="wrap bar">
+    <a class="mark" href="../index.html">DeShawn Watson</a>
+    <nav aria-label="Sections"><a href="../index.html#work">All work</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html#work">Work</a> / Multi-agent automation</p>
+  <h1>Multi-agent automation</h1>
+  <p class="lede">A content and acquisition pipeline where each stage runs as its own agent with explicit read and write scopes, communicating through hand-off records rather than shared mutable state.</p>
+  <ul class="skills big"><li>Agent orchestration</li><li>Append-only ledgers</li><li>Authorization gating</li><li>Optimistic concurrency</li><li>Python (stdlib)</li></ul>
+<article class="case">
+    <header>
+      <h3>Multi-agent business automation system</h3>
+      <span class="tag live">Operating</span>
+    </header>
+    <dl>
+      <dt>Problem</dt>
+      <dd>A content and acquisition pipeline with several specialised stages needed to run
+      without a human carrying state between them — while never publishing anything without
+      explicit human approval.</dd>
+
+      <dt>Architecture</dt>
+      <dd>A single-source agent registry defines every agent, its read and write scopes, and
+      its rules. Each pipeline stage owns a workspace and an append-only JSON ledger under its
+      own directory. Stages communicate by hand-off records, not shared mutable state. A
+      stdlib-only Python server renders the operator UI; there is no database, because
+      append-only ledgers with atomic writes were sufficient and removed a dependency.</dd>
+
+      <dt>Technologies</dt>
+      <dd>Python (standard library only), vanilla JavaScript, YAML registry, JSON ledgers,
+      Chrome DevTools Protocol for UI verification.</dd>
+
+      <dt>Key decisions</dt>
+      <dd><strong>No database.</strong> Ledgers are append-only and atomic; the operational
+      cost of a database was not justified.<br>
+      <strong>Publication is gated by data, not by UI.</strong> Every record carries
+      <code>publish_authorized</code>, <code>owner_accepted</code> and
+      <code>posty_authorized</code> as literal false, re-asserted on read. A test poisons a
+      record on disk with <code>true</code> and proves the read path forces it back.<br>
+      <strong>Inference is never presented as fact.</strong> Attribution records carry a
+      quality field (<code>attributed</code> / <code>inferred</code> /
+      <code>not_available</code>) and the UI shows it.</dd>
+
+      <dt>Failure points &amp; recovery</dt>
+      <dd>Concurrent writers to the same record — handled with an optimistic concurrency token
+      returning a conflict rather than overwriting. Partial writes — handled with
+      <code>os.replace</code> + fsync and a read-back before reporting success. Agents sharing
+      one large UI file — serialised edits plus a syntax check after every change, restoring
+      from backup rather than patching forward.</dd>
+
+      <dt>Measured</dt>
+      <dd>12 registered agents, 10 operator workspaces, 1,155 passing automated tests in the
+      ops layer.</dd>
+
+      <dt>Limitations</dt>
+      <dd>Single-operator tool on localhost; no multi-user authorization model. Some metrics
+      depend on an external analytics service and render as unavailable without its
+      credential rather than estimating.</dd>
+
+      <dt>My contribution</dt>
+      <dd>Sole designer and operator. I used AI-assisted development throughout, including
+      delegating scoped implementation tasks to sub-agents with explicit verification
+      requirements — then independently verified each result (test counts, served-bytes-vs-disk
+      checks, live write-path exercises) rather than accepting the report.</dd>
+    </dl>
+  </article>
+  <p class="back"><a href="../index.html#work">← All work</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Figures are measured from systems I operate and stated with their limits.</p>
+</div></footer>
+</body>
+</html>
